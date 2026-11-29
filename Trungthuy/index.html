@@ -82,6 +82,12 @@ const LINKS=[
 ['DL2','DL3','Sulfamid (chương 2) có tác dụng trên cầu trùng, Toxoplasma ↔ nhóm thuốc trị nội ký sinh trùng (chương 3).']
 ];
 
+/* Danh sách môn: thêm môn mới = thêm 1 dòng ở đây + các file chương (id 'XX1', subj:'XX') + giáo trình trong GT */
+const SUBJECTS=[
+{id:'VS',name:'Vi sinh vật học thú y',icon:'🧫'},
+{id:'DL',name:'Dược lý thú y',icon:'💊'}
+];
+
 CH.push({id:'DL1',subj:'DL',no:1,title:'Chương 1: Dược lý học đại cương',
 sum:[
 {h:'1. Khái niệm: thuốc – thức ăn – chất độc',pts:[
@@ -390,7 +396,7 @@ CH.push({id:'VS4',subj:'VS',no:4,title:'Chương 4: Nấm thú y',sum:[],cards:[
 
 CH.push({id:'VS5',subj:'VS',no:5,title:'Chương 5: Miễn dịch học thú y và chế phẩm sinh học',sum:[],cards:[],mcq:[],tf:[]});
 </script>
-<script>CH.sort((a,b)=>(a.subj===b.subj?a.no-b.no:(a.subj==='VS'?-1:1)));</script>
+<script>CH.sort((a,b)=>(a.subj===b.subj?a.no-b.no:SUBJECTS.findIndex(s=>s.id===a.subj)-SUBJECTS.findIndex(s=>s.id===b.subj)));</script>
 <script>/* ===== Ôn Vi sinh & Dược lý thú y ===== */
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -399,7 +405,7 @@ const KEY='vsdl_v1';
 let ST={wrong:{},cards:{},best:{},hist:[]};
 try{ const j=JSON.parse(localStorage.getItem(KEY)||'null'); if(j) ST=Object.assign(ST,j); }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} };
-const SUBJ=[{id:'VS',name:'Vi sinh vật học thú y'},{id:'DL',name:'Dược lý thú y'}];
+const SUBJ=SUBJECTS;
 const byId=id=>CH.find(c=>c.id===id);
 /* ---- ngân hàng câu hỏi chuẩn hóa ---- */
 const BANK=[];
@@ -420,10 +426,10 @@ document.querySelectorAll('#top .nb').forEach(b=>b.onclick=()=>nav({n:b.dataset.
 const el=(h,cls)=>{ const d=document.createElement('div'); if(cls) d.className=cls; d.innerHTML=h; return d; };
 /* ---- trang chủ ---- */
 function chapStat(c){ const ids=BANK.filter(q=>q.ch===c.id).map(q=>q.id); const done=ids.filter(i=>ST.best[i]!==undefined).length; return {n:ids.length,done,ok:ids.filter(i=>ST.best[i]===1).length}; }
-const SUBJ_ICON={VS:'🧫',DL:'💊'};
+const SUBJ_ICON=Object.fromEntries(SUBJ.map(s=>[s.id,s.icon]));
 function subjStat(id){ const ids=BANK.filter(q=>byId(q.ch).subj===id); return {n:ids.length,ok:ids.filter(q=>ST.best[q.id]===1).length,w:ids.filter(q=>ST.wrong[q.id]).length,ch:CH.filter(c=>c.subj===id).length}; }
 function home(){
-  app.appendChild(el('<h2>Trungthuy – Ôn thi thú y</h2><div class="hint">Mỗi môn là một mục riêng. Chọn môn để vào danh sách chương: giáo trình, sơ đồ tư duy, thẻ, trắc nghiệm.</div>','card'));
+  app.appendChild(el('<h2>Trungthuy – Ôn thi</h2><div class="hint">Mỗi môn là một mục riêng. Chọn môn để vào danh sách chương: giáo trình, sơ đồ tư duy, thẻ, trắc nghiệm.</div>','card'));
   SUBJ.forEach(s=>{ const st=subjStat(s.id); const b=document.createElement('button'); b.className='chap'; b.style.padding='16px';
     b.innerHTML=`<div class="num" style="min-width:48px;height:48px;font-size:24px">${SUBJ_ICON[s.id]}</div><div class="t" style="font-size:18px">${esc(s.name)}<div class="s">${st.ch} chương • ${st.n} câu hỏi • đúng ${st.ok}/${st.n}${st.w?' • '+st.w+' câu sai cần ôn':''}</div><div class="bar"><i style="width:${st.n?st.ok/st.n*100:0}%"></i></div></div><div style="font-size:22px;color:var(--mut)">›</div>`;
     b.onclick=()=>nav({n:'subj',id:s.id}); app.appendChild(b); });
@@ -484,12 +490,12 @@ function summary(c,box){
   ctl.querySelector('#ea').onclick=()=>open.forEach(([n,lv])=>{ lv.style.display=''; n.querySelector('.car').textContent='▾'; });
   ctl.querySelector('#ca').onclick=()=>open.forEach(([n,lv])=>{ lv.style.display='none'; n.querySelector('.car').textContent='▸'; });
   const lk=chapLinks(c.id);
-  if(lk.length){ box.appendChild(el('<div class="sec" style="margin-top:22px">🔗 Liên kết với các chương khác</div>')); lk.forEach(l=>{ const ch=byId(l.o); if(!ch) return; const d=el('<div class="tag">'+(ch.subj==='VS'?'Vi sinh':'Dược lý')+'</div><b>'+esc(ch.title)+'</b><div class="hint" style="margin-top:4px">'+esc(l.t)+'</div>','card'); d.style.cursor='pointer'; d.onclick=()=>nav({n:'chap',id:l.o,tab:'sum'}); box.appendChild(d); }); }
+  if(lk.length){ box.appendChild(el('<div class="sec" style="margin-top:22px">🔗 Liên kết với các chương khác</div>')); lk.forEach(l=>{ const ch=byId(l.o); if(!ch) return; const d=el('<div class="tag">'+SUBJ.find(x=>x.id===ch.subj).name+'</div><b>'+esc(ch.title)+'</b><div class="hint" style="margin-top:4px">'+esc(l.t)+'</div>','card'); d.style.cursor='pointer'; d.onclick=()=>nav({n:'chap',id:l.o,tab:'sum'}); box.appendChild(d); }); }
 }
 /* ---- bản đồ liên kết toàn môn ---- */
 function map(){
   app.appendChild(el('<h2>🕸️ Bản đồ liên kết các chương</h2><div class="hint">Vi sinh (trái) – Dược lý (phải). Mỗi đường nối là một mối liên hệ kiến thức. Bấm vào đường nối để đọc, bấm vào chương để mở.</div>','card'));
-  const VS=CH.filter(c=>c.subj==='VS'),DL=CH.filter(c=>c.subj==='DL'); const H=Math.max(VS.length,DL.length)*58+20; const W=720;
+  const VS=CH.filter(c=>c.subj===SUBJ[0].id),DL=CH.filter(c=>c.subj!==SUBJ[0].id); const H=Math.max(VS.length,DL.length)*58+20; const W=720;
   const pos={}; VS.forEach((c,i)=>pos[c.id]={x:250,y:10+(i+.5)*(H-20)/VS.length,s:'L'}); DL.forEach((c,i)=>pos[c.id]={x:470,y:10+(i+.5)*(H-20)/DL.length,s:'R'});
   let svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;background:#141414;border:1px solid var(--line);border-radius:14px">';
   const L=(typeof LINKS!=='undefined'?LINKS:[]);
@@ -497,7 +503,7 @@ function map(){
     if(a.s!==b.s){ const [p,q]=a.s==='L'?[a,b]:[b,a]; d='M'+p.x+' '+p.y+' C '+(p.x+110)+' '+p.y+' '+(q.x-110)+' '+q.y+' '+q.x+' '+q.y; }
     else { const off=(a.s==='L'?-1:1)*(40+Math.abs(a.y-b.y)*.18); const x=a.x; d='M'+x+' '+a.y+' C '+(x+off)+' '+a.y+' '+(x+off)+' '+b.y+' '+x+' '+b.y; }
     svg+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="3" opacity=".75" data-i="'+i+'" style="cursor:pointer"><title>'+esc(l[2])+'</title></path>'; });
-  CH.forEach(c=>{ const p=pos[c.id]; const x=p.s==='L'?p.x-240:p.x; const col=c.subj==='VS'?'#8CB580':'#FACC15';
+  CH.forEach(c=>{ const p=pos[c.id]; const x=p.s==='L'?p.x-240:p.x; const col=MMC[SUBJ.findIndex(x=>x.id===c.subj)%MMC.length];
     svg+='<g data-c="'+c.id+'" style="cursor:pointer"><rect x="'+x+'" y="'+(p.y-20)+'" width="240" height="40" rx="10" fill="#1E1E1E" stroke="'+col+'"/><text x="'+(x+10)+'" y="'+(p.y+5)+'" fill="#E5E7EB" font-size="13" font-weight="700">'+esc((c.subj+c.no+' · '+shortT(c.title)).slice(0,34))+'</text></g>'; });
   svg+='</svg>'; const w=el(svg); app.appendChild(w);
   const info=el('<div class="hint">Chọn một đường nối để xem nội dung liên kết.</div>','card'); app.appendChild(info);
@@ -571,8 +577,8 @@ function exam(){
   <div class="subj">Chế độ</div><select class="s" id="md"><option value="exam">Thi (xem đáp án ở cuối, có đồng hồ)</option><option value="inst">Luyện (xem đáp án từng câu)</option></select>
   <div class="row" style="margin-top:14px"><button class="btn pri" id="go">▶ Bắt đầu</button><button class="btn" id="rn">🎲 Đề ngẫu nhiên toàn bộ môn</button></div>`,'card'); app.appendChild(f);
   const sel=new Set(CH.filter(c=>!view.pre||c.subj===view.pre).map(c=>c.id));
-  function drawCh(){ const w=$('#chs'); w.innerHTML=''; CH.forEach(c=>{ const lab=document.createElement('label'); lab.style.cssText='display:flex;gap:8px;align-items:center;margin:6px 0;font-size:14px'; const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=sel.has(c.id); cb.onchange=()=>{ cb.checked?sel.add(c.id):sel.delete(c.id); }; lab.append(cb,document.createTextNode((c.subj==='VS'?'[Vi sinh] ':'[Dược lý] ')+c.title)); w.appendChild(lab); }); }
-  const sj=$('#sj'); [['all','Tất cả'],['VS','Vi sinh'],['DL','Dược lý']].forEach(([k,t])=>{ const b=document.createElement('button'); b.className='btn sm'; b.textContent=t; b.onclick=()=>{ sel.clear(); CH.filter(c=>k==='all'||c.subj===k).forEach(c=>sel.add(c.id)); drawCh(); }; sj.appendChild(b); }); drawCh();
+  function drawCh(){ const w=$('#chs'); w.innerHTML=''; CH.forEach(c=>{ const lab=document.createElement('label'); lab.style.cssText='display:flex;gap:8px;align-items:center;margin:6px 0;font-size:14px'; const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=sel.has(c.id); cb.onchange=()=>{ cb.checked?sel.add(c.id):sel.delete(c.id); }; lab.append(cb,document.createTextNode('['+SUBJ.find(x=>x.id===c.subj).name+'] '+c.title)); w.appendChild(lab); }); }
+  const sj=$('#sj'); [['all','Tất cả'],...SUBJ.map(x=>[x.id,x.name])].forEach(([k,t])=>{ const b=document.createElement('button'); b.className='btn sm'; b.textContent=t; b.onclick=()=>{ sel.clear(); CH.filter(c=>k==='all'||c.subj===k).forEach(c=>sel.add(c.id)); drawCh(); }; sj.appendChild(b); }); drawCh();
   function go(all){ let pool=BANK.filter(q=>sel.has(q.ch)&&($('#ty').value==='all'||q.t===$('#ty').value)); if(!pool.length){ alert('Chưa chọn chương nào có câu hỏi.'); return; }
     const n=Math.min(+$('#nq').value,pool.length); const list=shuf(pool).slice(0,n); const inst=$('#md').value==='inst';
     nav({n:'quiz',list,opt:{instant:inst,title:'Đề thi thử ('+n+' câu)',timeLimit:inst?0:Math.round(n*45)}}); }
