@@ -96,6 +96,7 @@ mark.pair-mean{background:#FACC15;color:#000;border-radius:3px;padding:0 1px}
  #actionBar{display:none !important;position:absolute;right:12px;top:calc(56px + env(safe-area-inset-top));flex-direction:column;align-items:stretch;background:#161616;border:1px solid #2A2A2A;border-radius:16px;padding:8px;gap:6px !important;box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:60;min-width:210px}
  #actionBar.open{display:flex !important}
  #actionBar button{text-align:left;padding:10px 14px !important;font-size:14px}
+ #actionBar a{text-align:left;padding:10px 14px !important;font-size:14px;display:block}
  #mainContent{overflow:visible !important;padding:12px 12px calc(24px + env(safe-area-inset-bottom)) !important;min-height:60vh}
  #audioBar{top:var(--tbh,96px) !important;padding:8px !important;gap:8px !important;border-radius:14px !important;margin-bottom:12px !important}
  #audioBar #audioHint{display:none}
@@ -116,6 +117,7 @@ mark.pair-mean{background:#FACC15;color:#000;border-radius:3px;padding:0 1px}
  #actionBar{display:none !important;position:absolute;right:12px;top:52px;flex-direction:column;align-items:stretch;background:#161616;border:1px solid #2A2A2A;border-radius:16px;padding:8px;gap:6px !important;box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:60;min-width:210px}
  #actionBar.open{display:flex !important}
  #actionBar button{text-align:left;padding:10px 14px !important;font-size:14px}
+ #actionBar a{text-align:left;padding:10px 14px !important;font-size:14px;display:block}
 }
 @media (max-width: 899px){
  #wrapPracticeHead,.card > .flex.justify-between.items-center.mb-2{flex-wrap:wrap;gap:10px}
@@ -151,6 +153,7 @@ mark.pair-mean{background:#FACC15;color:#000;border-radius:3px;padding:0 1px}
 <button class="tabBtn px-4 py-1.5 rounded-full text-sm text-gray-400" data-tab="mindmap">🗺️ Sơ đồ nhóm từ</button>
 <button class="tabBtn px-4 py-1.5 rounded-full text-sm text-gray-400" data-tab="practice">✏️ Luyện tập</button>
 <button class="tabBtn px-4 py-1.5 rounded-full text-sm text-gray-400" data-tab="exam">📝 Ôn thi</button>
+<a href="Trungthuy/" class="px-4 py-1.5 rounded-full text-sm" style="text-decoration:none;background:#FACC15;color:#000;font-weight:700;white-space:nowrap;flex-shrink:0">🧫💊 Trungthuy</a>
 </div>
 <div id="actionBar" class="ml-auto flex gap-2"><a href="Trungthuy/" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm" style="text-decoration:none;color:inherit">🧫💊 Trungthuy</a><button id="snapBtn" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">🧲 Cuộn từng câu</button><button id="lookBtn" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">🔍 Chạm tra từ</button><button id="hideViBtn" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">🙈 Ẩn tiếng Việt</button><button id="editToggle" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">✏️ Chế độ sửa</button><button id="exportBtn" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">⬇️ Xuất JSON</button></div>
 </div>
