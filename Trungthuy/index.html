@@ -68,6 +68,7 @@ input.s,select.s{background:var(--panel);border:1px solid var(--line);border-rad
 .lnk:hover{background:rgba(96,165,250,.14)}
 
 #top{padding-top:env(safe-area-inset-top)}#app{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+@media(max-width:640px){#top h1{display:none}#top .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#top .in::-webkit-scrollbar{display:none}.nb{white-space:nowrap;flex-shrink:0}}
 </style></head><body>
 <div id="top"><div class="in"><h1>🧫💊 Trungthuy</h1>
 <button class="nb" data-v="home">Trang chủ</button><button class="nb" data-v="book">📚 Giáo trình</button><button class="nb" data-v="exam">Đề thi thử</button><button class="nb" data-v="wrong">Sổ câu sai</button><button class="nb" data-v="search">🔍 Tìm</button></div></div>
@@ -421,6 +422,7 @@ const qById=id=>BANK.find(x=>x.id===id);
 const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const L='ABCDEFGH';
 /* ---- điều hướng ---- */
+const EMBED=/[?&]embed=1/.test(location.search);
 let view={n:'home'};
 const app=$('#app');
 function nav(v){ view=v; render(); window.scrollTo(0,0); try{ history.replaceState(null,'','#'+(v.n||'home')); }catch(e){} }
@@ -438,7 +440,8 @@ function home(){
     b.innerHTML=`<div class="num" style="min-width:48px;height:48px;font-size:24px">${SUBJ_ICON[s.id]}</div><div class="t" style="font-size:18px">${esc(s.name)}<div class="s">${st.ch} chương • ${st.n} câu hỏi • đúng ${st.ok}/${st.n}${st.w?' • '+st.w+' câu sai cần ôn':''}</div><div class="bar"><i style="width:${st.n?st.ok/st.n*100:0}%"></i></div></div><div style="font-size:22px;color:var(--mut)">›</div>`;
     b.onclick=()=>nav({n:'subj',id:s.id}); app.appendChild(b); });
   const en=document.createElement('a'); en.className='chap'; en.href='../'; en.style.cssText='text-decoration:none;color:inherit;padding:16px';
-  en.innerHTML='<div class="num" style="min-width:48px;height:48px;font-size:24px">🇬🇧</div><div class="t" style="font-size:18px">Tiếng Anh thú y<div class="s">English for Veterinary Medicine – mở app tiếng Anh</div></div><div style="font-size:22px;color:var(--mut)">›</div>'; app.appendChild(en);
+  en.onclick=e=>{ if(EMBED){ e.preventDefault(); parent.postMessage({t:'setSubject',id:'EN'},'*'); } };
+  en.innerHTML='<div class="num" style="min-width:48px;height:48px;font-size:24px">🇬🇧</div><div class="t" style="font-size:18px">Tiếng Anh thú y<div class="s">English for Veterinary Medicine</div></div><div style="font-size:22px;color:var(--mut)">›</div>'; app.appendChild(en);
   const mb=el('<button class="btn" style="width:100%">🕸️ Bản đồ liên kết giữa các chương Vi sinh ↔ Dược lý</button>'); mb.firstChild.onclick=()=>nav({n:'map'}); app.appendChild(mb);
   const total=BANK.length, ok=BANK.filter(q=>ST.best[q.id]===1).length, w=Object.keys(ST.wrong).length;
   app.appendChild(el(`<div class="row"><div><div class="big">${ok}/${total}</div><div class="hint">câu đã làm đúng (cả hai môn)</div></div><div style="margin-left:auto;text-align:right"><div class="big" style="color:var(--bad)">${w}</div><div class="hint">câu trong sổ câu sai</div></div></div><div class="bar"><i style="width:${total?ok/total*100:0}%"></i></div>`,'card'));
@@ -667,6 +670,13 @@ function search(){
       (c.cards||[]).forEach(x=>{ if((x[0]+' '+x[1]).toLowerCase().includes(kl)&&n<40){ n++; out.appendChild(el(`<div class="tag">Thẻ • ${esc(c.title)}</div><div><b>${hl(x[0],k)}</b></div><div class="hint">${hl(x[1].replace(/\*\*/g,''),k)}</div>`,'card')); } }); });
     if(!n) out.appendChild(el('<div class="hint">Không tìm thấy.</div>','card')); };
 }
-const h=(location.hash||'').slice(1); view={n:['exam','wrong','search','book','map'].includes(h)?h:'home'}; render();
+const h=(location.hash||'').slice(1); view={n:['exam','wrong','search','book','map'].includes(h)?h:'home'};
+const s0=new URLSearchParams(location.search).get('s'); if(s0&&SUBJ.some(x=>x.id===s0)) view={n:'subj',id:s0};
+render();
+if(EMBED){
+  window.addEventListener('message',e=>{ const d=e.data||{}; if(d.t==='go'&&SUBJ.some(x=>x.id===d.id)) nav({n:'subj',id:d.id}); });
+  try{ parent.postMessage({t:'ready'},'*'); }catch(e){}
+  try{ if(parent.innerWidth<900){ const b=document.createElement('button'); b.className='nb'; b.textContent='🎓 Bộ môn'; b.style.cssText='background:#FACC15;color:#000;font-weight:800;border-color:#FACC15'; b.onclick=()=>parent.postMessage({t:'openSubjects'},'*'); const bar=document.querySelector('#top .in'); bar.insertBefore(b,bar.children[1]); } }catch(e){}
+}
 </script>
 </body></html>

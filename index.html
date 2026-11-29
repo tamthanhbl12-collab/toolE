@@ -96,7 +96,6 @@ mark.pair-mean{background:#FACC15;color:#000;border-radius:3px;padding:0 1px}
  #actionBar{display:none !important;position:absolute;right:12px;top:calc(56px + env(safe-area-inset-top));flex-direction:column;align-items:stretch;background:#161616;border:1px solid #2A2A2A;border-radius:16px;padding:8px;gap:6px !important;box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:60;min-width:210px}
  #actionBar.open{display:flex !important}
  #actionBar button{text-align:left;padding:10px 14px !important;font-size:14px}
- #actionBar a{text-align:left;padding:10px 14px !important;font-size:14px;display:block}
  #mainContent{overflow:visible !important;padding:12px 12px calc(24px + env(safe-area-inset-bottom)) !important;min-height:60vh}
  #audioBar{top:var(--tbh,96px) !important;padding:8px !important;gap:8px !important;border-radius:14px !important;margin-bottom:12px !important}
  #audioBar #audioHint{display:none}
@@ -117,7 +116,6 @@ mark.pair-mean{background:#FACC15;color:#000;border-radius:3px;padding:0 1px}
  #actionBar{display:none !important;position:absolute;right:12px;top:52px;flex-direction:column;align-items:stretch;background:#161616;border:1px solid #2A2A2A;border-radius:16px;padding:8px;gap:6px !important;box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:60;min-width:210px}
  #actionBar.open{display:flex !important}
  #actionBar button{text-align:left;padding:10px 14px !important;font-size:14px}
- #actionBar a{text-align:left;padding:10px 14px !important;font-size:14px;display:block}
 }
 @media (max-width: 899px){
  #wrapPracticeHead,.card > .flex.justify-between.items-center.mb-2{flex-wrap:wrap;gap:10px}
@@ -129,9 +127,33 @@ mark.pair-mean{background:#FACC15;color:#000;border-radius:3px;padding:0 1px}
  .sub-card{margin-left:10px}
 }
 @media (display-mode: standalone){ body{background:#0F0F0F} }
+/* ===== Bộ môn (thanh bên) ===== */
+#subjRail,#subjBtn{display:none}
+.sb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px;border-radius:12px;background:transparent;border:1px solid transparent;color:#9CA3AF;font-size:10.5px;line-height:1.15;text-align:center;cursor:pointer;width:100%}
+.sb i{font-style:normal;font-size:23px}
+.sb:hover{background:#181818}
+.sb.on{background:#1E1E1E;border-color:#FACC15;color:#FACC15;font-weight:700}
+#subjFrame{position:fixed;top:0;bottom:0;right:0;left:0;z-index:90;background:#0F0F0F;display:none}
+#subjFrame.show{display:block}
+#subjFrame iframe{width:100%;height:100%;border:0;background:#0F0F0F;display:block}
+#subjSheetBg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none}
+#subjSheet{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;background:#161616;border:1px solid #2A2A2A;border-radius:18px;padding:12px;z-index:201;display:none}
+#subjSheetBg.show,#subjSheet.show{display:block}
+#subjSheet .st{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:14px;background:#1E1E1E;border:1.5px solid #2A2A2A;margin-top:8px;color:#E5E7EB;font-size:16px;font-weight:700;cursor:pointer}
+#subjSheet .st i{font-style:normal;font-size:26px}
+#subjSheet .st.on{border-color:#FACC15;color:#FACC15}
+@media (min-width:900px){
+ #subjRail{display:flex;flex-direction:column;gap:6px;width:70px;flex-shrink:0;background:#0B0B0B;border-right:1px solid #262626;padding:10px 6px;z-index:95;position:relative}
+ #subjFrame{left:70px}
+}
+@media (max-width:899px){
+ #subjBtn{display:flex;align-items:center;justify-content:center;gap:4px;height:40px;padding:0 11px;border-radius:12px;background:#FACC15;color:#000;font-weight:800;font-size:13px;border:0;flex-shrink:0;white-space:nowrap}
+ body.subj-open{overflow:hidden !important}
+}
 </style>
 </head>
 <body class="flex h-screen overflow-hidden">
+<nav id="subjRail" aria-label="Bộ môn"></nav><div id="subjFrame"></div><div id="subjSheetBg"></div><div id="subjSheet"></div>
 <div class="sidebar w-[310px] flex-shrink-0 flex flex-col overflow-y-auto">
 <div class="p-4 sticky top-0 bg-[#161616] z-10 border-b border-[#262626]">
 <div class="flex flex-col gap-1"><div class="font-extrabold text-[14px] tracking-wide leading-tight" style="color:#8CB580; text-shadow:0 0 8px rgba(140,181,128,0.25)">English for Veterinary Medicine</div><div class="flex items-center gap-2"><span class="font-bold text-[11px] px-2.5 py-[2px] rounded-full bg-[#FACC15] text-black shadow-[0_0_8px_rgba(250,204,21,0.4)]">0962.12.08.39</span><span class="font-semibold text-[12px] text-[#E5E7EB]">Trung lúa gạo</span></div></div>
@@ -143,7 +165,7 @@ mark.pair-mean{background:#FACC15;color:#000;border-radius:3px;padding:0 1px}
 <div id="drawerBg"></div>
 <div id="mainWrap" class="flex-1 flex flex-col overflow-hidden">
 <div id="topBar" class="h-[56px] bg-[#161616] border-b border-[#262626] flex items-center px-4 gap-3">
-<button id="menuBtn" aria-label="Danh sách bài">☰</button><div id="curLesson"></div><button id="moreBtn" aria-label="Thêm">⋯</button>
+<button id="subjBtn" aria-label="Bộ môn">🎓 <span id="subjBtnT">Tiếng Anh</span></button><button id="menuBtn" aria-label="Danh sách bài">☰</button><div id="curLesson"></div><button id="moreBtn" aria-label="Thêm">⋯</button>
 <div id="tabBar" class="flex gap-1 bg-[#1E1E1E] rounded-full p-1 border border-[#2A2A2A]">
 <button class="tabBtn px-4 py-1.5 rounded-full text-sm tab-active" data-tab="reading">📖 Bài đọc</button>
 <button class="tabBtn px-4 py-1.5 rounded-full text-sm text-gray-400" data-tab="vocab">🗂️ Từ vựng</button>
@@ -153,9 +175,8 @@ mark.pair-mean{background:#FACC15;color:#000;border-radius:3px;padding:0 1px}
 <button class="tabBtn px-4 py-1.5 rounded-full text-sm text-gray-400" data-tab="mindmap">🗺️ Sơ đồ nhóm từ</button>
 <button class="tabBtn px-4 py-1.5 rounded-full text-sm text-gray-400" data-tab="practice">✏️ Luyện tập</button>
 <button class="tabBtn px-4 py-1.5 rounded-full text-sm text-gray-400" data-tab="exam">📝 Ôn thi</button>
-<a href="Trungthuy/" class="px-4 py-1.5 rounded-full text-sm" style="text-decoration:none;background:#FACC15;color:#000;font-weight:700;white-space:nowrap;flex-shrink:0">🧫💊 Trungthuy</a>
 </div>
-<div id="actionBar" class="ml-auto flex gap-2"><a href="Trungthuy/" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm" style="text-decoration:none;color:inherit">🧫💊 Trungthuy</a><button id="snapBtn" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">🧲 Cuộn từng câu</button><button id="lookBtn" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">🔍 Chạm tra từ</button><button id="hideViBtn" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">🙈 Ẩn tiếng Việt</button><button id="editToggle" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">✏️ Chế độ sửa</button><button id="exportBtn" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">⬇️ Xuất JSON</button></div>
+<div id="actionBar" class="ml-auto flex gap-2"><button id="snapBtn" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">🧲 Cuộn từng câu</button><button id="lookBtn" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">🔍 Chạm tra từ</button><button id="hideViBtn" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">🙈 Ẩn tiếng Việt</button><button id="editToggle" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">✏️ Chế độ sửa</button><button id="exportBtn" class="px-3 py-1.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded-full text-sm">⬇️ Xuất JSON</button></div>
 </div>
 <div class="flex-1 overflow-y-auto p-6 bg-[#0F0F0F]" id="mainContent">
 <div id="audioBar" class="card rounded-2xl p-3 flex flex-wrap items-center gap-3 mb-6 sticky top-0 z-20 shadow-lg">
@@ -2242,6 +2263,40 @@ const PairHL=(function(){
  if(window.ResizeObserver){ const ro=new ResizeObserver(setVars); ro.observe(document.getElementById('topBar')); ro.observe(document.getElementById('audioBar')); }
  window.addEventListener('resize',()=>{ setVars(); if(!isMobileLayout()){ closeDrawer(); } if(innerWidth>=1280) act.classList.remove('open'); });
  setVars();
+})();
+
+// ===== Bộ môn: Tiếng Anh / Vi sinh / Dược lý trong cùng một chương trình =====
+(function(){
+ const SUBJS=[{id:'EN',icon:'🇬🇧',name:'Tiếng Anh',full:'Tiếng Anh thú y'},{id:'VS',icon:'🧫',name:'Vi sinh',full:'Vi sinh vật học thú y'},{id:'DL',icon:'💊',name:'Dược lý',full:'Dược lý thú y'}];
+ const KEY='avcn_subj'; let cur='EN'; try{ cur=localStorage.getItem(KEY)||'EN'; }catch(e){}
+ if(!SUBJS.some(s=>s.id===cur)) cur='EN';
+ const rail=document.getElementById('subjRail'), fr=document.getElementById('subjFrame'), bg=document.getElementById('subjSheetBg'), sheet=document.getElementById('subjSheet'), bt=document.getElementById('subjBtnT');
+ let frame=null;
+ function paint(){
+  rail.innerHTML=SUBJS.map(s=>'<button class="sb'+(s.id===cur?' on':'')+'" data-s="'+s.id+'"><i>'+s.icon+'</i>'+s.name+'</button>').join('');
+  sheet.innerHTML='<div style="font-weight:800;color:#FACC15;margin:2px 4px">🎓 Chọn bộ môn</div>'+SUBJS.map(s=>'<button class="st'+(s.id===cur?' on':'')+'" data-s="'+s.id+'"><i>'+s.icon+'</i>'+s.full+'</button>').join('');
+  bt.textContent=SUBJS.find(s=>s.id===cur).name;
+ }
+ function closeSheet(){ bg.classList.remove('show'); sheet.classList.remove('show'); }
+ function openSheet(){ bg.classList.add('show'); sheet.classList.add('show'); }
+ function show(id){
+  cur=id; try{ localStorage.setItem(KEY,id); }catch(e){}
+  if(id==='EN'){ fr.classList.remove('show'); document.body.classList.remove('subj-open'); }
+  else{
+   if(!frame){ frame=document.createElement('iframe'); frame.title='Bộ môn'; frame.src='Trungthuy/index.html?embed=1&s='+id; fr.appendChild(frame); }
+   else{ try{ frame.contentWindow.postMessage({t:'go',id:id},'*'); }catch(e){} }
+   fr.classList.add('show'); document.body.classList.add('subj-open');
+  }
+  closeSheet(); paint();
+ }
+ rail.addEventListener('click',e=>{ const b=e.target.closest('.sb'); if(b) show(b.dataset.s); });
+ sheet.addEventListener('click',e=>{ const b=e.target.closest('.st'); if(b) show(b.dataset.s); });
+ bg.addEventListener('click',closeSheet);
+ document.getElementById('subjBtn').addEventListener('click',openSheet);
+ window.addEventListener('message',e=>{ const d=e.data||{};
+  if(d.t==='setSubject') show(d.id); else if(d.t==='openSubjects') openSheet();
+  else if(d.t==='ready'&&cur!=='EN'&&frame){ try{ frame.contentWindow.postMessage({t:'go',id:cur},'*'); }catch(x){} } });
+ paint(); if(cur!=='EN') show(cur);
 })();
 
 renderAll();
