@@ -1146,8 +1146,7 @@ Object.assign(CH.find(c=>c.id==='VS5'),{viz:[
 <script>/* ===== Ôn Vi sinh & Dược lý thú y ===== */
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\*([^*
-]+)\*/g,'<i>$1</i>');
+const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>');
 const KEY='vsdl_v1';
 let ST={wrong:{},cards:{},best:{},hist:[]};
 try{ const j=JSON.parse(localStorage.getItem(KEY)||'null'); if(j) ST=Object.assign(ST,j); }catch(e){}
