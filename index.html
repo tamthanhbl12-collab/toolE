@@ -2265,9 +2265,9 @@ const PairHL=(function(){
  setVars();
 })();
 
-// ===== Bộ môn: Tiếng Anh / Vi sinh / Dược lý trong cùng một chương trình =====
+// ===== Bộ môn: Tiếng Anh / Vi sinh / Dược lý / Kiểm nghiệm súc sản trong cùng một chương trình =====
 (function(){
- const SUBJS=[{id:'EN',icon:'🇬🇧',name:'Tiếng Anh',full:'Tiếng Anh thú y'},{id:'VS',icon:'🧫',name:'Vi sinh',full:'Vi sinh vật học thú y'},{id:'DL',icon:'💊',name:'Dược lý',full:'Dược lý thú y'}];
+ const SUBJS=[{id:'EN',icon:'🇬🇧',name:'Tiếng Anh',full:'Tiếng Anh thú y'},{id:'VS',icon:'🧫',name:'Vi sinh',full:'Vi sinh vật học thú y'},{id:'DL',icon:'💊',name:'Dược lý',full:'Dược lý thú y'},{id:'KN',icon:'🥩',name:'Kiểm nghiệm',full:'Kiểm nghiệm súc sản'}];
  const KEY='avcn_subj'; let cur='EN'; try{ cur=localStorage.getItem(KEY)||'EN'; }catch(e){}
  if(!SUBJS.some(s=>s.id===cur)) cur='EN';
  const rail=document.getElementById('subjRail'), fr=document.getElementById('subjFrame'), bg=document.getElementById('subjSheetBg'), sheet=document.getElementById('subjSheet'), bt=document.getElementById('subjBtnT');
