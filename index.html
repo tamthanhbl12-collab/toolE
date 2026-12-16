@@ -489,7 +489,7 @@ function renderLessonList(){
   c.appendChild(div);
  });
 }
-function renderAll(){
+function renderAll(){ { const mcE=document.getElementById('mainContent'); if(mcE) mcE.style.scrollPaddingTop=''; }
  if(highlightedCard) stopAll();
  { const mk=!!(lessons[currentLesson].mock||lessons[currentLesson].dc||lessons[currentLesson].wr); if(mk) currentTab='exam'; document.querySelectorAll('.tabBtn').forEach(b=>{ b.style.display=(mk&&b.dataset.tab!=='exam')?'none':''; }); }
  renderLessonList();
@@ -1861,8 +1861,8 @@ function renderDeCuong(area){
   const LV=['','Tổng quan khoa học vật nuôi','Sinh lý vật nuôi','Dinh dưỡng & thức ăn','Sinh sản vật nuôi','Thú y','Ký sinh trùng','Vi sinh vật học'];
   const OK='#14532d', BAD='#7f1d1d'; const L=i=>String.fromCharCode(65+i);
   const wrap=document.createElement('div'); wrap.className='w-full max-w-[860px] mx-auto'+(S.vi?' dcShowVi':''); area.appendChild(wrap);
-  if(!document.getElementById('dcStyle')){ const st=document.createElement('style'); st.id='dcStyle'; st.textContent='.dcVi{display:none;color:#9CA3AF;font-size:13px;margin-top:4px}.dcShowVi .dcVi,.dcCard.rev .dcVi{display:block}.dcCard{padding:12px;border-radius:14px;background:#161616;border:1px solid #2A2A2A;margin-bottom:10px}.dcTag{font-size:10px;padding:1px 8px;border-radius:99px;background:#2A2A2A;color:#9CA3AF;margin-left:6px}.dcOpt{display:block;width:100%;text-align:left;padding:8px 12px;border-radius:12px;background:#1E1E1E;border:1px solid #2A2A2A;margin-top:6px;font-size:14px}.dcOpt:hover{background:#2A2A2A}.dcSel{background:#1E1E1E;border:1px solid #333;border-radius:8px;padding:4px 8px;color:#fff}.dcAns{margin-top:8px;padding:8px 10px;border-radius:10px;background:#0F2A1A;border:1px solid #14532d;font-size:13px}'; document.head.appendChild(st); }
-  const head=document.createElement('div'); head.className='exSec';
+  if(!document.getElementById('dcStyle')){ const st=document.createElement('style'); st.id='dcStyle'; st.textContent='.dcVi{display:none;color:#9CA3AF;font-size:13px;margin-top:4px}.dcShowVi .dcVi,.dcCard.rev .dcVi{display:block}.dcCard{padding:12px;border-radius:14px;background:#161616;border:1px solid #2A2A2A;margin-bottom:10px}.dcTag{font-size:10px;padding:1px 8px;border-radius:99px;background:#2A2A2A;color:#9CA3AF;margin-left:6px}.dcOpt{display:block;width:100%;text-align:left;padding:8px 12px;border-radius:12px;background:#1E1E1E;border:1px solid #2A2A2A;margin-top:6px;font-size:14px}.dcOpt:hover{background:#2A2A2A}.dcSel{background:#1E1E1E;border:1px solid #333;border-radius:8px;padding:4px 8px;color:#fff}.dcAns{margin-top:8px;padding:8px 10px;border-radius:10px;background:#0F2A1A;border:1px solid #14532d;font-size:13px}.dcHead{position:sticky;top:0;z-index:40;max-height:46vh;overflow-y:auto;box-shadow:0 8px 16px rgba(0,0,0,.6)}@media(max-width:899px){.dcHead{top:var(--tbh,56px)}}'; document.head.appendChild(st); }
+  const head=document.createElement('div'); head.className='exSec dcHead';
   head.innerHTML='<div class="text-center font-bold text-[17px]">📘 NGÂN HÀNG ĐỀ CƯƠNG ÔN TẬP – 252 CÂU</div><div class="text-center text-xs text-gray-400 mt-1">45 câu trong đề thi chính thức • có đáp án + dịch • đáp án do mình giải (đề gốc không kèm đáp án)</div>';
   const PN=['','Part 1 – Trắc nghiệm (112 câu)','Part 2 – Đúng/Sai (35 câu)','Part 3 – Nối (35 câu)','Part 4 – Điền từ (35 câu)','Part 5 – Đọc hiểu (35 câu)'];
   const mk=(lab,opts,cur,fn)=>{ const w=document.createElement('label'); w.className='flex items-center gap-2 text-xs text-gray-400'; w.append(lab); const sel=document.createElement('select'); sel.className='dcSel'; sel.style.cssText='min-width:190px;padding:7px 10px;font-size:13px'; sel.innerHTML=opts.map(([v,t])=>'<option value="'+v+'"'+(String(v)===String(cur)?' selected':'')+'>'+escHtml(t)+'</option>').join(''); sel.onchange=()=>fn(sel.value); w.appendChild(sel); return w; };
@@ -1886,7 +1886,12 @@ function renderDeCuong(area){
     if(S.part===1){ const to=document.createElement('button'); to.className='ivBtn'+(S.shufO?' on':''); to.textContent=S.shufO?'✅ Đảo đáp án: BẬT':'Đảo đáp án'; to.onclick=()=>{ S.shufO=!S.shufO; if(!S.seed) S.seed=Math.floor(Math.random()*1e6)+1; renderAll(); }; r4.appendChild(to); }
     if(S.shufQ||(S.part===1&&S.shufO)){ const rs=document.createElement('button'); rs.className='ivBtn'; rs.textContent='🎲 Xáo lại'; rs.onclick=()=>{ S.seed=Math.floor(Math.random()*1e6)+1; renderAll(); }; r4.appendChild(rs); }
     const hint=document.createElement('span'); hint.className='text-[11px] text-gray-500'; hint.textContent=isRx?'Tắt hết các nút để về bản gốc':''; r4.appendChild(hint); head.appendChild(r4); }
-  const sc=document.createElement('div'); sc.className='text-center text-sm mt-2'; sc.id='dcScore'; head.appendChild(sc); wrap.appendChild(head);
+  const sc=document.createElement('div'); sc.className='text-center text-sm mt-2'; sc.id='dcScore'; head.appendChild(sc);
+  { const tg=document.createElement('button'); tg.className='ivBtn'; tg.style.cssText='display:block;margin:0 0 4px auto;padding:2px 10px;font-size:12px'; head.style.position='sticky';
+    const mc=document.getElementById('mainContent'); const fit=()=>{ if(mc) mc.style.scrollPaddingTop=(head.offsetHeight+8)+'px'; };
+    const apply=()=>{ [...head.children].slice(2,-1).forEach(e=>{ e.style.display=S.hide?'none':''; }); tg.textContent=S.hide?'⬇ Mở bảng':'⬆ Thu gọn'; setTimeout(fit,30); };
+    tg.onclick=()=>{ S.hide=!S.hide; apply(); }; head.insertBefore(tg,head.firstChild); apply(); }
+  wrap.appendChild(head);
   const qv=S.q.toLowerCase(); const inL=l=>!S.lesson||S.lesson===l; const hit=(...a)=>!qv||a.join(' ').toLowerCase().includes(qv);
   let done=0,ok=0,total=0; const upd=()=>{ sc.innerHTML=total?('Đã làm: <b>'+done+'</b>/'+total+' • Đúng: <b style="color:#8CB580">'+ok+'</b>'):''; };
   const lessonHdr=l=>{ const h=document.createElement('div'); h.className='font-bold mt-4 mb-2 text-[14px] dcHdr'; h.style.color='#FACC15'; h.textContent='LESSON '+l+' – '+LN[l].toUpperCase()+'  ('+LV[l]+')'; wrap.appendChild(h); };
