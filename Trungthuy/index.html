@@ -1197,6 +1197,12 @@ const EXAMVIZ={
 6:[['⚡','Gây choáng','Móc lên dây chuyền, qua bồn nước điện'],['🔪','Cắt tiết','Thủ công, cho máu chảy hết'],['♨️','Chần lông','Nước nóng làm bở chân lông'],['✋','Tuốt lông & da chân','Thủ công'],['⚙️','Tuốt lông bằng máy','Gần như sạch lông'],['✂️','Cắt diều','Lấy diều và thực quản'],['🍗','Cắt hậu môn, móc lòng','Cắt quanh hậu môn 3–4 cm'],['🪶','Nhổ lông đuôi','Kiểm tra sót lông, sót lòng'],['🚿','Rửa','Rửa cuối trước khi làm lạnh'],['❄️','Làm lạnh','Hạ thân nhiệt, hạn chế vi sinh vật'],['💨','Treo, quạt ráo nước','Quạt lớn cho ráo nước'],['📦','Đóng gói','Thú y kiểm tra rồi đóng gói']]
 };
 Object.keys(EXAMVIZ).forEach(n=>CH.forEach(c=>(c.essay||[]).forEach(e=>{ if(e.tag==="ĐỀ THI "+n) e.viz3d=EXAMVIZ[n]; })));
+/* Câu 3, Bước 4: chép chi tiết xử lý sau khám sống (giống Câu 4) để học theo đúng mẫu đề */
+CH.forEach(c=>(c.essay||[]).forEach(e=>{ if(e.tag==='ĐỀ THI 3'){
+  const i=e.a.findIndex(t=>/Bước 4/.test(t)); const q4=EXAM9[4].a; const s=q4.findIndex(t=>/^## Xử lý động vật sau khi khám sống/.test(t));
+  const det=q4.slice(s+1).filter(t=>!/^Cuối cùng \*\*lập sổ/.test(t));
+  e.a[i]='**Bước 4 – Xử lý động vật sau khi khám sống** (tùy tình trạng mà quyết định giết mổ hay không):';
+  e.a.splice(i+1,0,...det); } }));
 
 CH.push({id:'VS1',subj:'VS',no:1,title:'Chương 1: Đại cương về vi sinh vật học thú y',
 tips:[
