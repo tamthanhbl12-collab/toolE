@@ -2087,8 +2087,8 @@ function renderTips(area){
     ['T1','T3'].forEach(k=>{ const t=M[k]; h+='<div class="tpCard"><div class="tpH">'+E(t.name)+' • từ cho sẵn: '+E(t.bank.join(' / '))+'</div>'+t.fill.map((x,i)=>'<div class="tpRow" data-i="'+k+'_'+(i+1)+'"><span class="tpClue">'+E(TP_FILL[k+'_'+(i+1)])+V(TP_FILL[k+'_'+(i+1)])+'</span><span class="tpArrow">→</span><span class="tpA">'+E(x[1])+V(x[1])+'</span></div><div class="tpSent" id="tps-'+k+'_'+(i+1)+'">'+E(x[0])+'</div>').join('')+'</div>'; });
   }
   else if(S.sec==='read'){
-    const qa=[]; D.sa.forEach(g=>g.qs.forEach(q=>qa.push({n:q.n,l:'Bài '+g.l,q:q.q,a:q.a,ev:(q.ev||[]).map(e=>g.para[e[0]].en).filter((s,i,arr)=>arr.indexOf(s)===i).length?(q.ev||[]).map(e=>e[1]).filter((s,i,arr)=>arr.indexOf(s)===i):[]})));
-    ['T1','T3'].forEach(k=>{ const t=M[k]; const paras=t.passage[1].map(p=>p[0]); t.sa.forEach((x,i)=>{ const ev=(TP_MOCKEV[k][i+1]||[]).map(e=>paras[e[0]].split(/(?<=[.!?])\s+/)[e[1]]); qa.push({n:i+1,l:t.name,q:x[0],a:x[1],ev:ev}); }); });
+    const qa=[]; D.sa.forEach(g=>g.qs.forEach(q=>qa.push({n:q.n,l:'Bài '+g.l,q:q.q,a:q.a,av:q.av||'',ev:(q.ev||[]).map(e=>g.para[e[0]].en).filter((s,i,arr)=>arr.indexOf(s)===i).length?(q.ev||[]).map(e=>e[1]).filter((s,i,arr)=>arr.indexOf(s)===i):[]})));
+    ['T1','T3'].forEach(k=>{ const t=M[k]; const paras=t.passage[1].map(p=>p[0]); t.sa.forEach((x,i)=>{ const ev=(TP_MOCKEV[k][i+1]||[]).map(e=>paras[e[0]].split(/(?<=[.!?])\s+/)[e[1]]); qa.push({n:i+1,l:t.name,q:x[0],a:x[1],av:x[2]||'',ev:ev}); }); });
     const why=qa.filter(x=>/^Why\b/i.test(x.q)), whyB=why.filter(x=>/^Because\b/i.test(x.a));
     const sit=qa.filter(x=>/^(If|A |An |When)/i.test(x.q)), sitS=sit.filter(x=>/should/i.test(x.a));
     h+='<div class="tpBox"><b>Cách đọc:</b> mỗi câu có 3 dòng – câu hỏi, câu <b>trong bài</b> (chữ đậm = phần được chép sang đáp án), và <b>đáp án</b> (chữ <span class="tpAdd">nghiêng gạch dưới</span> = phần mở đầu/nối bạn phải tự thêm; chữ thường = chép nguyên từ bài).<ul>'
@@ -2098,7 +2098,7 @@ function renderTips(area){
       +'<li>Câu <b>What is the main purpose…</b> ⇒ <b>Its main purpose is to…</b> + chép nguyên vế sau của câu có "main goal".</li></ul></div>';
     const groups={}; qa.forEach(x=>{ (groups[x.l]=groups[x.l]||[]).push(x); });
     Object.keys(groups).forEach((g,gi)=>{ h+='<details class="tpDet tpCard"'+(gi===0?' open':'')+'><summary>'+E(g)+' • '+groups[g].length+' câu</summary>'+groups[g].map(x=>{ const joined=x.ev.join(' '); const d=tpDiff(x.a,joined);
-      return '<div class="tpQ">Câu '+x.n+': '+E(x.q)+'</div>'+(x.ev.length?'<div class="tpEv">Trong bài: '+x.ev.map(s=>tpSentenceCopied(s,x.a)).join(' ')+'</div>':'')+'<div class="tpAns"><b>Đáp án là:</b> <span class="tpA">'+d.map(w=>w.c?E(w.w):'<span class="tpAdd">'+E(w.w)+'</span>').join(' ')+'</span></div>'; }).join('')+'</details>'; });
+      return '<div class="tpQ">Câu '+x.n+': '+E(x.q)+'</div>'+(x.ev.length?'<div class="tpEv">Trong bài: '+x.ev.map(s=>tpSentenceCopied(s,x.a)).join(' ')+'</div>':'')+'<div class="tpAns"><b>Đáp án là:</b> <span class="tpA">'+d.map(w=>w.c?E(w.w):'<span class="tpAdd">'+E(w.w)+'</span>').join(' ')+'</span></div>'+(x.av?'<div class="tpAns tpVi" style="margin-top:2px;font-size:14px">🇻🇳 <span class="tpA">'+E(x.av)+'</span></div>':''); }).join('')+'</details>'; });
   }
   else if(S.sec==='sci'){
     h+='<div class="tpBox"><b>Mẹo:</b> đề hay hỏi <b>ai – làm gì – năm nào</b>. Học theo cặp "từ khóa ⇒ tên người". Bấm vào chữ mờ để hiện (khi bật che đáp án).</div>';
