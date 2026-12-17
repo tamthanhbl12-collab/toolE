@@ -2068,13 +2068,58 @@ function tpSentenceCopied(sentence,answer){
     if(best>=3){ for(let k=0;k<best;k++) mark[i+k]=true; i+=best; } else i++; }
   return W.map((w,k)=>mark[k]?'<b>'+escHtml(w)+'</b>':escHtml(w)).join(' ');
 }
+function tpQuiz(body){
+  const E=escHtml, D=DC_DATA;
+  const items=[]; D.sa.forEach(g=>g.qs.forEach(q=>{ const ev=[]; (q.ev||[]).forEach(e=>{ if(!ev.includes(e[1])) ev.push(e[1]); }); items.push({n:q.n,l:g.l,q:q.q,qv:q.qv||'',a:q.a,av:q.av||'',ev:ev}); }));
+  const Q=(window.__tpq=window.__tpq||{cur:null,chap:0,only:false,vi:true,pick:null,ok:0,no:0,done:{}});
+  const pool=()=>items.filter(x=>!Q.chap||x.l===Q.chap);
+  const paint=()=>{
+    const cur=items.find(x=>x.n===Q.cur);
+    let h='<div class="tpBox"><b>Cách chơi:</b> chọn 1 câu hỏi (hoặc bấm 🎲 ngẫu nhiên), rồi chọn câu trả lời đúng trong danh sách <b>'+items.length+' đáp án</b> bên dưới. Đúng hiện xanh, sai hiện đỏ và cho biết đáp án đúng + câu trong bài.</div>';
+    h+='<div class="tpCard" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+      +'<select id="tpqChap" style="background:#1E1E1E;color:#fff;border:1px solid #2A2A2A;border-radius:8px;padding:6px"><option value="0">Tất cả các bài</option>'+[1,2,3,4,5,6,7].map(i=>'<option value="'+i+'"'+(Q.chap===i?' selected':'')+'>Bài '+i+'</option>').join('')+'</select>'
+      +'<select id="tpqSel" style="flex:1;min-width:200px;max-width:100%;background:#1E1E1E;color:#fff;border:1px solid #2A2A2A;border-radius:8px;padding:6px"><option value="">— Chọn câu hỏi —</option>'+pool().map(x=>'<option value="'+x.n+'"'+(Q.cur===x.n?' selected':'')+'>'+(Q.done[x.n]==='ok'?'✅ ':Q.done[x.n]==='no'?'❌ ':'')+x.n+'. '+E(x.q.length>70?x.q.slice(0,70)+'…':x.q)+'</option>').join('')+'</select>'
+      +'<button class="ivBtn" id="tpqRnd">🎲 Ngẫu nhiên</button>'
+      +'<label style="font-size:13px"><input type="checkbox" id="tpqOnly"'+(Q.only?' checked':'')+'> Chỉ 5 đáp án của bài đó</label>'
+      +'<label style="font-size:13px"><input type="checkbox" id="tpqVi"'+(Q.vi?' checked':'')+'> Hiện dịch</label>'
+      +'<span style="margin-left:auto;font-size:13px">✅ '+Q.ok+' &nbsp; ❌ '+Q.no+' &nbsp; <button class="ivBtn" id="tpqReset">↺ Làm lại</button></span></div>';
+    if(!cur){ h+='<div class="tpCard" style="text-align:center;color:#9CA3AF">Hãy chọn một câu hỏi ở trên.</div>'; body.innerHTML=h; bind(); return; }
+    h+='<div class="tpCard"><div class="tpH">Câu '+cur.n+' • Bài '+cur.l+'</div><div style="font-size:16px;font-weight:700">'+E(cur.q)+'</div>'+(Q.vi&&cur.qv?'<div class="tpVi" style="font-size:14px;margin-top:3px">🇻🇳 '+E(cur.qv)+'</div>':'')+'</div>';
+    const list=Q.only?items.filter(x=>x.l===cur.l):items; let lastL=0; h+='<div class="tpCard" style="padding:8px">';
+    list.forEach(x=>{
+      if(!Q.only&&x.l!==lastL){ lastL=x.l; h+='<div style="font-size:12px;color:#9CA3AF;margin:8px 4px 2px">— Bài '+x.l+' —</div>'; }
+      let st='border:1px solid #2A2A2A;background:#1A1A1A;';
+      if(Q.pick!==null){ if(x.n===cur.n) st='border:2px solid #22C55E;background:#12301c;'; else if(x.n===Q.pick) st='border:2px solid #EF4444;background:#3a1414;'; }
+      h+='<div class="tpqOpt" data-n="'+x.n+'" style="'+st+'border-radius:10px;padding:8px 10px;margin:5px 0;cursor:'+(Q.pick===null?'pointer':'default')+'"><div style="font-size:14px">'+(Q.pick!==null&&x.n===cur.n?'✅ ':Q.pick===x.n?'❌ ':'')+E(x.a)+'</div>'+(Q.vi?'<div class="tpVi" style="font-size:13px;margin-top:2px">'+E(x.av)+'</div>':'')+'</div>';
+    });
+    h+='</div>';
+    if(Q.pick!==null){
+      h+='<div class="tpCard"><div class="tpH">'+(Q.pick===cur.n?'🎉 Đúng rồi!':'Chưa đúng – đáp án đúng là câu màu xanh')+'</div>'+(cur.ev.length?'<div style="font-size:14px"><b>Trong bài:</b> '+cur.ev.map(E).join(' ')+'</div>':'')+'<div style="margin-top:8px"><button class="ivBtn" id="tpqNext">Câu tiếp theo ▶</button></div></div>';
+    }
+    body.innerHTML=h; bind();
+  };
+  const go=n=>{ Q.cur=n; Q.pick=null; paint(); };
+  function bind(){
+    const g=id=>document.getElementById(id);
+    if(g('tpqChap')) g('tpqChap').onchange=e=>{ Q.chap=+e.target.value; Q.cur=null; Q.pick=null; paint(); };
+    if(g('tpqSel')) g('tpqSel').onchange=e=>{ if(e.target.value) go(+e.target.value); };
+    if(g('tpqRnd')) g('tpqRnd').onclick=()=>{ const p=pool(); const un=p.filter(x=>!Q.done[x.n]); const src=un.length?un:p; go(src[Math.floor(Math.random()*src.length)].n); };
+    if(g('tpqOnly')) g('tpqOnly').onchange=e=>{ Q.only=e.target.checked; paint(); };
+    if(g('tpqVi')) g('tpqVi').onchange=e=>{ Q.vi=e.target.checked; paint(); };
+    if(g('tpqReset')) g('tpqReset').onclick=()=>{ Q.ok=0; Q.no=0; Q.done={}; Q.cur=null; Q.pick=null; paint(); };
+    if(g('tpqNext')) g('tpqNext').onclick=()=>{ g('tpqRnd').click(); };
+    body.querySelectorAll('.tpqOpt').forEach(o=>{ o.onclick=()=>{ if(Q.pick!==null||Q.cur===null) return; const n=+o.dataset.n; Q.pick=n; if(n===Q.cur){ Q.ok++; Q.done[Q.cur]='ok'; } else { Q.no++; Q.done[Q.cur]='no'; } paint(); }; });
+  }
+  paint();
+}
+
 function renderTips(area){
   { const mcT=document.getElementById('mainContent'); if(mcT) mcT.style.scrollSnapType='none'; }
   const S=(window.__tp=window.__tp||{sec:'fill',hide:false}); const D=DC_DATA, M=MOCK_TESTS;
   if(!document.getElementById('tpStyle')){ const st=document.createElement('style'); st.id='tpStyle'; st.textContent='.tpHead{scroll-snap-align:none !important;position:sticky;top:0;z-index:40;box-shadow:0 8px 16px rgba(0,0,0,.6)}@media(max-width:899px){.tpHead{top:var(--tbh,56px)}.tpHead .tpSub{display:none}}.tpPill{padding:7px 12px;border-radius:999px;background:#1E1E1E;border:1px solid #2A2A2A;font-size:13px;white-space:nowrap}.tpPill.on{background:#A3E635;color:#000;font-weight:800;border-color:#A3E635}.tpCard{padding:12px;border-radius:14px;background:#161616;border:1px solid #2A2A2A;margin-bottom:12px}.tpH{font-weight:800;color:#A3E635;margin-bottom:6px}.tpRow{display:flex;gap:8px;align-items:baseline;padding:6px 4px;border-bottom:1px dashed #2f2f2f;cursor:pointer}.tpClue{font-style:italic;text-decoration:underline;min-width:36%}.tpArrow{color:#9CA3AF}.tpA{font-weight:800;color:#FDE047}.tpKey{background:#FACC15;color:#000;border-radius:3px;padding:0 3px;font-weight:800}.tpVi{font-weight:400;font-style:normal;text-decoration:none;color:#9CA3AF;font-size:12.5px}.tpA .tpVi{color:#d6c76a}.tpSent{display:none;font-size:12.5px;color:#9CA3AF;margin:2px 0 6px 4px}.tpSent.on{display:block}.tpHide .tpA:not(.on){filter:blur(7px);user-select:none;cursor:pointer}.tpQ{font-weight:700;margin-top:10px}.tpEv{font-size:13.5px;color:#9CA3AF;margin:3px 0 0 10px}.tpEv b{color:#fff}.tpAns{margin:3px 0 0 10px;padding:6px 10px;border-radius:10px;background:#0F2A1A;border:1px solid #14532d}.tpAdd{font-style:italic;text-decoration:underline;font-weight:700;color:#FDE047}.tpBox{padding:10px 12px;border-radius:12px;background:#1b2410;border:1px solid #3f5a14;margin-bottom:12px;font-size:14px;line-height:1.6}.tpBox li{margin:4px 0 4px 18px;list-style:disc}.tpWarn{background:#2a1a10;border-color:#7a3f14}.tpSci{padding:10px 12px;border-radius:14px;background:#161616;border:1px solid #2A2A2A;margin-bottom:10px}.tpSci .nm{font-weight:800;font-size:16px;color:#FDE047}.tpSci .yr{color:#A3E635;font-weight:800;margin-left:8px}.tpTbl{width:100%;border-collapse:collapse;font-size:13.5px}.tpTbl td{border:1px solid #2f2f2f;padding:6px 8px;vertical-align:top}details.tpDet>summary{cursor:pointer;font-weight:800;padding:8px 4px}'; document.head.appendChild(st); }
   const wrap=document.createElement('div'); wrap.className='w-full max-w-[860px] mx-auto'; area.appendChild(wrap);
   const head=document.createElement('div'); head.className='exSec tpHead';
-  const SECS=[['fill','🔑 Điền từ'],['read','📖 Đọc hiểu'],['sci','🧑‍🔬 Nhà khoa học'],['mcq','✅ Trắc nghiệm / Đúng-Sai'],['match','🔗 Nối nhanh'],['pair','⚖️ Cặp dễ nhầm']];
+  const SECS=[['fill','🔑 Điền từ'],['read','📖 Đọc hiểu'],['quiz','🎯 Luyện chọn đáp án'],['sci','🧑‍🔬 Nhà khoa học'],['mcq','✅ Trắc nghiệm / Đúng-Sai'],['match','🔗 Nối nhanh'],['pair','⚖️ Cặp dễ nhầm']];
   head.innerHTML='<div class="text-center font-bold text-[17px]">💡 MẸO ÔN THI – NHẬN DẠNG NHANH</div><div class="text-center text-xs text-gray-400 mt-1 tpSub">Rút từ đề cương, đề mẫu và giáo trình trong app • mẹo do app tự tổng hợp, không phải đáp án chính thức của cô</div>';
   const pr=document.createElement('div'); pr.style.cssText='display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px'; SECS.forEach(([k,t])=>{ const b=document.createElement('button'); b.className='tpPill'+(S.sec===k?' on':''); b.textContent=t; b.onclick=()=>{ S.sec=k; renderAll(); }; pr.appendChild(b); }); head.appendChild(pr);
   const hb=document.createElement('button'); hb.className='ivBtn'+(S.hide?' on':''); hb.style.cssText='margin-top:8px'; hb.textContent=S.hide?'🙈 Đang che đáp án (bấm vào chữ mờ để hiện)':'🙈 Che đáp án để tự kiểm tra'; hb.onclick=()=>{ S.hide=!S.hide; renderAll(); }; head.appendChild(hb);
@@ -2134,11 +2179,12 @@ function renderTips(area){
     D.mt.forEach(g=>{ h+='<div class="tpCard"><div class="tpH">Bài '+g.l+'</div><table class="tpTbl">'+g.items.map(it=>'<tr><td><b>'+it.n+'. '+E(it.t)+'</b><div style="color:#9CA3AF;font-size:12px">'+E(it.tv)+'</div></td><td><span class="tpA" style="font-weight:600">'+E(g.opts[it.a])+'</span><div style="color:#9CA3AF;font-size:12px">'+E(g.ov[it.a])+'</div></td></tr>').join('')+'</table></div>'; });
     ['T1','T3'].forEach(k=>{ const t=M[k]; h+='<div class="tpCard"><div class="tpH">'+E(t.name)+'</div><table class="tpTbl">'+t.match.map((m,i)=>'<tr><td><b>'+(i+1)+'. '+E(m[0])+'</b></td><td><span class="tpA" style="font-weight:600">'+E(t.matchOpts[m[1]])+'</span></td></tr>').join('')+'</table></div>'; });
   }
+  else if(S.sec==='quiz'){ h=''; }
   else {
     h+='<div class="tpBox tpWarn"><b>⚠️ Các cặp dễ nhầm:</b> mỗi thẻ cho biết dấu hiệu để phân biệt.</div>';
     h+=TP_PAIRS.map(p=>'<div class="tpCard"><div class="tpH">'+E(p.t)+'</div><ul style="margin:0">'+p.b.map(x=>'<li style="margin:4px 0 4px 18px;list-style:disc"><span class="tpA" style="font-weight:600;color:#E5E7EB">'+E(x)+'</span></li>').join('')+'</ul></div>').join('');
   }
-  body.innerHTML=h;
+  body.innerHTML=h; if(S.sec==='quiz'){ tpQuiz(body); return; }
   body.querySelectorAll('.tpRow').forEach(r=>{ r.onclick=ev=>{ const a=r.querySelector('.tpA'); if(S.hide&&!a.classList.contains('on')){ a.classList.add('on'); return; } const s=document.getElementById('tps-'+r.dataset.i); if(s) s.classList.toggle('on'); }; });
   body.querySelectorAll('.tpA').forEach(a=>{ if(!a.closest('.tpRow')) a.onclick=()=>{ if(S.hide) a.classList.toggle('on'); }; });
 }
